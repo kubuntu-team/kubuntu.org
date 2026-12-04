@@ -17,9 +17,7 @@ prise en charge avec des mises à jour de sécurité et de maintenance jusqu'en 
 Pour ceux qui recherchent plus de stabilité dans le temps, la version LTS offre un support et des mises à jour étendus. Pour 26.04 LTS, cela
 inclut la [suite logicielle KDE Bullet-Proof](/news/plasma-6.6-lts/).
 
-ISO Kubuntu 26.04.1
-
-{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.04.1/release/kubuntu-26.04.1-desktop-amd64.iso" label="64-bit Download" >}}
+{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.04.1/release/kubuntu-26.04.1-desktop-amd64.iso" label="Kubuntu 26.04" >}}
 
 [Notes de version Kubuntu 26.04](https://kubuntu.org/news/kubuntu-26-04-release-notes/)
 
@@ -31,9 +29,7 @@ Dernière version intermédiaire de Kubuntu pour PC de bureau et ordinateurs por
 
 Kubuntu 26.10 pris en charge avec des mises à jour de sécurité et de maintenance jusqu'en juillet 2027.
 
-ISO Kubuntu 26.10
-
-{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.10/release/kubuntu-26.10-desktop-amd64.iso" label="64-bit Download" >}}
+{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.10/release/kubuntu-26.10-desktop-amd64.iso" label="Kubuntu 26.10" >}}
 
 [Notes de version Kubuntu 26.10](/news/kubuntu-26-10-release-notes/)
 
@@ -44,9 +40,7 @@ ISO Kubuntu 26.10
 La précédente version à support long terme (LTS) de Kubuntu pour PC de bureau et ordinateurs portables, Kubuntu 24.04
 prise en charge avec des mises à jour de sécurité et de maintenance jusqu'en avril 2027.
 
-ISO Kubuntu 24.04.5
-
-{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/24.04.5/release/kubuntu-24.04.5-desktop-amd64.iso" label="64-bit Download" >}}
+{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/24.04.5/release/kubuntu-24.04.5-desktop-amd64.iso" label="Kubuntu 24.04" >}}
 
 [Notes de version Kubuntu 24.04](/news/kubuntu-24-04-lts-noble-numbat-released/)
 
