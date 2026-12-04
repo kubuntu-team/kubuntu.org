@@ -17,9 +17,7 @@ didukung dengan pembaruan keamanan dan pemeliharaan hingga April 2029.
 Bagi yang mencari stabilitas lebih dari waktu ke waktu, versi LTS menawarkan dukungan dan pembaruan yang lebih panjang. Untuk 26.04 LTS ini
 mencakup [Suite Perangkat Lunak KDE Bullet-Proof](/news/plasma-6.6-lts/).
 
-ISO Kubuntu 26.04.1
-
-{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.04.1/release/kubuntu-26.04.1-desktop-amd64.iso" label="64-bit Download" >}}
+{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.04.1/release/kubuntu-26.04.1-desktop-amd64.iso" label="Kubuntu 26.04" >}}
 
 [Catatan rilis Kubuntu 26.04](https://kubuntu.org/news/kubuntu-26-04-release-notes/)
 
@@ -31,9 +29,7 @@ Versi interim terbaru Kubuntu untuk PC desktop dan laptop, menyertakan KDE Plasm
 
 Kubuntu 26.10 didukung dengan pembaruan keamanan dan pemeliharaan hingga Juli 2027.
 
-ISO Kubuntu 26.10
-
-{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.10/release/kubuntu-26.10-desktop-amd64.iso" label="64-bit Download" >}}
+{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/26.10/release/kubuntu-26.10-desktop-amd64.iso" label="Kubuntu 26.10" >}}
 
 [Catatan rilis Kubuntu 26.10 (Bahasa Inggris)](/news/kubuntu-26-10-release-notes/)
 
@@ -44,9 +40,7 @@ ISO Kubuntu 26.10
 Versi Dukungan Jangka Panjang (LTS) sebelumnya dari sistem operasi Kubuntu untuk PC desktop dan laptop, Kubuntu 24.04
 didukung dengan pembaruan keamanan dan pemeliharaan hingga April 2027.
 
-ISO Kubuntu 24.04.5
-
-{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/24.04.5/release/kubuntu-24.04.5-desktop-amd64.iso" label="64-bit Download" >}}
+{{< download-button href="https://cdimage.ubuntu.com/kubuntu/releases/24.04.5/release/kubuntu-24.04.5-desktop-amd64.iso" label="Kubuntu 24.04" >}}
 
 [Catatan rilis Kubuntu 24.04](/news/kubuntu-24-04-lts-noble-numbat-released/)
 
