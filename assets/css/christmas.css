@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Christmas theme for kubuntu.org
+   Switched on by the inline script in layouts/_default/baseof.html, which adds
+   .christmas-theme to <html> from 1 Dec to 5 Jan (or with ?theme=christmas).
+   Everything below is scoped to that class, so the normal site is untouched.
+   ========================================================================== */
+
+/* ---------- Falling snow: three fixed layers, never intercept clicks ---------- */
+html.christmas-theme body::before,
+html.christmas-theme body::after,
+html.christmas-theme main::before {
+  content: "";
+  position: fixed;
+  top: -120px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9000;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+/* far layer: tiny, faint, slow */
+html.christmas-theme body::before {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.95) 0 1.1px, rgba(150,190,235,0.55) 1.4000000000000001px 1.9px, rgba(255,255,255,0) 2.5999999999999996px),
+    radial-gradient(circle, rgba(255,255,255,0.9) 0 1.1px, rgba(150,190,235,0.5) 1.4000000000000001px 1.9px, rgba(255,255,255,0) 2.5999999999999996px),
+    radial-gradient(circle, rgba(255,255,255,0.9) 0 1.3px, rgba(150,190,235,0.5) 1.6px 2.1px, rgba(255,255,255,0) 2.8px);
+  background-size: 190px 190px, 270px 270px, 340px 340px;
+  background-position: 10px 20px, 90px 140px, 200px 60px;
+  animation: xmas-snow-far 26s linear infinite;
+}
+
+/* middle layer */
+html.christmas-theme body::after {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.95) 0 2.0px, rgba(140,185,235,0.6) 2.3px 3.0px, rgba(255,255,255,0) 3.7px),
+    radial-gradient(circle, rgba(255,255,255,0.95) 0 2.2px, rgba(140,185,235,0.55) 2.5px 3.2px, rgba(255,255,255,0) 3.9000000000000004px);
+  background-size: 260px 260px, 410px 410px;
+  background-position: 40px 80px, 180px 220px;
+  animation: xmas-snow-mid 18s linear infinite;
+}
+
+/* near layer: larger, soft, slightly blurred, slow drift sideways */
+html.christmas-theme main::before {
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.85) 0 3px, rgba(150,190,235,0.45) 4px, rgba(170,205,240,0.18) 5px, rgba(255,255,255,0) 6px),
+    radial-gradient(circle, rgba(255,255,255,0.8) 0 2.6px, rgba(150,190,235,0.4) 3.6px, rgba(170,205,240,0.15) 4.6px, rgba(255,255,255,0) 5.6px);
+  background-size: 520px 520px, 730px 730px;
+  background-position: 120px 40px, 400px 300px;
+  filter: blur(0.4px);
+  animation: xmas-snow-near 13s linear infinite;
+}
+
+@keyframes xmas-snow-far {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-30px, 190px, 0); }
+}
+@keyframes xmas-snow-mid {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(40px, 260px, 0); }
+}
+@keyframes xmas-snow-near {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-60px, 520px, 0); }
+}
+
+/* Over the light page body, white flakes vanish; give flakes a faint icy tint there
+   by keeping them soft. (They read clearly over the blue header and dark footer.) */
+
+/* ---------- Snow drift along the bottom edge of the page header ---------- */
+html.christmas-theme header.cover {
+  position: relative;
+}
+html.christmas-theme header.cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 40%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23f6faff%22 d=%22M0 40 L0 22 C40 20 70 8 120 12 C170 16 200 26 250 22 C300 18 330 6 390 10 C450 14 480 24 540 20 C600 16 640 6 700 10 C760 14 790 24 850 22 C910 20 940 8 1000 11 C1060 14 1100 24 1150 20 C1175 18 1190 20 1200 22 L1200 40 Z%22/%3E%3Cpath fill=%22%23ffffff%22 fill-opacity=%220.9%22 d=%22M0 40 L0 30 C60 28 110 22 170 26 C230 30 280 32 340 28 C400 24 450 22 510 26 C570 30 620 32 680 28 C740 24 800 22 860 26 C920 30 980 31 1040 28 C1100 25 1150 27 1200 29 L1200 40 Z%22/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Inner pages have no hero, so a thinner drift sits under the dark nav bar instead. */
+html.christmas-theme body > header:not(.cover) {
+  position: relative;
+}
+html.christmas-theme body > header:not(.cover)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 40%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23f6faff%22 d=%22M0 40 L0 22 C40 20 70 8 120 12 C170 16 200 26 250 22 C300 18 330 6 390 10 C450 14 480 24 540 20 C600 16 640 6 700 10 C760 14 790 24 850 22 C910 20 940 8 1000 11 C1060 14 1100 24 1150 20 C1175 18 1190 20 1200 22 L1200 40 Z%22/%3E%3Cpath fill=%22%23ffffff%22 fill-opacity=%220.9%22 d=%22M0 40 L0 30 C60 28 110 22 170 26 C230 30 280 32 340 28 C400 24 450 22 510 26 C570 30 620 32 680 28 C740 24 800 22 860 26 C920 30 980 31 1040 28 C1100 25 1150 27 1200 29 L1200 40 Z%22/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- Snow caps on the home page feature images ---------- */
+html.christmas-theme .xmas-snow {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  line-height: 0;
+}
+html.christmas-theme .xmas-snow-home {
+  width: 100%;
+  max-width: 700px;
+  align-self: center;
+}
+html.christmas-theme .xmas-snow-banner {
+  width: 100%;
+  max-width: 600px;
+}
+/* Images are content-box, so 100% would add their 2px borders on top and spill out of the wrapper. */
+html.christmas-theme .xmas-snow > img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+html.christmas-theme .xmas-snow::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: -14px;
+  height: 26px;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjAiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyMjAgMzIiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPjxzdG9wIG9mZnNldD0iMC4zIiBzdG9wLWNvbG9yPSIjZWVmNmZlIi8+PHN0b3Agb2Zmc2V0PSIwLjY1IiBzdG9wLWNvbG9yPSIjZDNlNmY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTljYWVlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTAgMzIgTDAgMTUgQzggMTQgMTIgOSAyMCA2IEMyOCAzIDM2IDQgNDIgOCBDNDcgMTEgNTIgMTMgNTggMTIgQzY2IDExIDcwIDUgODAgNCBDOTAgMyA5NiA5IDEwMiAxMSBDMTA4IDEzIDExNCAxMiAxMjAgMTAgQzEyOCA3IDEzNCAzIDE0NCA0IEMxNTMgNSAxNTggMTEgMTY2IDEyIEMxNzQgMTMgMTgwIDkgMTg4IDYgQzE5NiAzIDIwNCA1IDIxMCA5IEMyMTQgMTIgMjE3IDE0IDIyMCAxNSBMMjIwIDMyIFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1ZDkwY2MiIHN0cm9rZS1vcGFjaXR5PSIwLjc1IiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTAgMTUgQzggMTQgMTIgOSAyMCA2IEMyOCAzIDM2IDQgNDIgOCBDNDcgMTEgNTIgMTMgNTggMTIgQzY2IDExIDcwIDUgODAgNCBDOTAgMyA5NiA5IDEwMiAxMSBDMTA4IDEzIDExNCAxMiAxMjAgMTAgQzEyOCA3IDEzNCAzIDE0NCA0IEMxNTMgNSAxNTggMTEgMTY2IDEyIEMxNzQgMTMgMTgwIDkgMTg4IDYgQzE5NiAzIDIwNCA1IDIxMCA5IEMyMTQgMTIgMjE3IDE0IDIyMCAxNSIvPjwvc3ZnPg==") left bottom / auto 100% repeat-x;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  filter: drop-shadow(0 2px 2px rgba(0, 40, 100, 0.22));
+  pointer-events: none;
+  z-index: 2;
+}
+@media screen and (min-width: 68em) {
+  html.christmas-theme .xmas-snow-banner {
+    margin-left: auto;
+  }
+}
+
+/* Content images such as the news thumbnails: the wrapper shrinks to the image. */
+html.christmas-theme .xmas-snow-content {
+  display: table;
+  max-width: 100%;
+}
+html.christmas-theme .xmas-snow-content > img {
+  width: auto;
+  max-width: 100%;
+}
+
+/* ---------- Snow caps on news cards ---------- */
+html.christmas-theme .w-30-l.bg-white {
+  position: relative;
+}
+html.christmas-theme .w-30-l.bg-white::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: -14px;
+  height: 26px;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjAiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyMjAgMzIiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPjxzdG9wIG9mZnNldD0iMC4zIiBzdG9wLWNvbG9yPSIjZWVmNmZlIi8+PHN0b3Agb2Zmc2V0PSIwLjY1IiBzdG9wLWNvbG9yPSIjZDNlNmY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTljYWVlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTAgMzIgTDAgMTUgQzggMTQgMTIgOSAyMCA2IEMyOCAzIDM2IDQgNDIgOCBDNDcgMTEgNTIgMTMgNTggMTIgQzY2IDExIDcwIDUgODAgNCBDOTAgMyA5NiA5IDEwMiAxMSBDMTA4IDEzIDExNCAxMiAxMjAgMTAgQzEyOCA3IDEzNCAzIDE0NCA0IEMxNTMgNSAxNTggMTEgMTY2IDEyIEMxNzQgMTMgMTgwIDkgMTg4IDYgQzE5NiAzIDIwNCA1IDIxMCA5IEMyMTQgMTIgMjE3IDE0IDIyMCAxNSBMMjIwIDMyIFoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM1ZDkwY2MiIHN0cm9rZS1vcGFjaXR5PSIwLjc1IiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTAgMTUgQzggMTQgMTIgOSAyMCA2IEMyOCAzIDM2IDQgNDIgOCBDNDcgMTEgNTIgMTMgNTggMTIgQzY2IDExIDcwIDUgODAgNCBDOTAgMyA5NiA5IDEwMiAxMSBDMTA4IDEzIDExNCAxMiAxMjAgMTAgQzEyOCA3IDEzNCAzIDE0NCA0IEMxNTMgNSAxNTggMTEgMTY2IDEyIEMxNzQgMTMgMTgwIDkgMTg4IDYgQzE5NiAzIDIwNCA1IDIxMCA5IEMyMTQgMTIgMjE3IDE0IDIyMCAxNSIvPjwvc3ZnPg==") left bottom / auto 100% repeat-x;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+  filter: drop-shadow(0 1px 1px rgba(40, 100, 180, 0.45));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Subtle icy winter touches in Kubuntu blue ---------- */
+html.christmas-theme .button.primary,
+html.christmas-theme .button.secondary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 1px rgba(190, 220, 255, 0.35);
+}
+html.christmas-theme .home-image,
+html.christmas-theme .banner-inline-image {
+  border-color: rgba(225, 240, 255, 0.85);
+  box-shadow: 0 0 0.5em 0 rgba(0, 20, 60, 0.45), 0 0 1.2em 0 rgba(170, 210, 255, 0.25);
+}
+html.christmas-theme .kf {
+  border-top: 1px solid rgba(200, 225, 255, 0.25);
+}
+
+/* ---------- No sideways scrolling from the snow layers ---------- */
+html.christmas-theme,
+html.christmas-theme body {
+  overflow-x: clip;
+}
+
+/* ---------- Reduced motion: no falling snow; static caps and drift stay ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.christmas-theme body::before,
+  html.christmas-theme body::after,
+  html.christmas-theme main::before {
+    animation: none !important;
+    display: none;
+  }
+}
