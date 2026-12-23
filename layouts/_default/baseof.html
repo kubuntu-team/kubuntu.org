@@ -17,6 +17,46 @@
       <meta name="robots" content="noindex, nofollow">
     {{ end }}
 
+    {{/* Christmas theme: switches itself on from 1 Dec to 5 Jan (visitor's local date). Preview any time with ?theme=christmas, switch off with ?theme=off or ?theme=normal. Runs before the stylesheets so there is no flash. */}}
+    <script>
+      (function () {
+        var on = false;
+        try {
+          var t = new URLSearchParams(window.location.search).get('theme');
+          if (t === 'christmas') {
+            on = true;
+          } else if (t === 'off' || t === 'normal') {
+            on = false;
+          } else {
+            var now = new Date(), m = now.getMonth(), d = now.getDate();
+            on = (m === 11 && d >= 1) || (m === 0 && d <= 5);
+          }
+        } catch (e) {}
+        if (on) {
+          document.documentElement.classList.add('christmas-theme');
+          /* Browsers cannot draw ::before on <img>, so give each feature image a wrapper that can carry a snow cap. */
+          var wrap = function () {
+            var imgs = document.querySelectorAll('img.home-image, img.banner-inline-image, main img');
+            for (var i = 0; i < imgs.length; i++) {
+              var img = imgs[i], parent = img.parentNode;
+              if (parent && parent.classList && parent.classList.contains('xmas-snow')) continue;
+              /* Skip small images such as icons and badges. */
+              if (img.getBoundingClientRect().width < 200) continue;
+              var kind = img.classList.contains('banner-inline-image') ? ' xmas-snow-banner' : (img.classList.contains('home-image') ? ' xmas-snow-home' : ' xmas-snow-content');
+              var w = document.createElement('span');
+              w.className = 'xmas-snow' + kind;
+              parent.insertBefore(w, img);
+              w.appendChild(img);
+            }
+          };
+          if (document.readyState !== 'complete') {
+            window.addEventListener('load', wrap);
+          } else {
+            wrap();
+          }
+        }
+      })();
+    </script>
     {{ partial "site-style.html" . }}
     {{ partial "site-scripts.html" . }}
 
